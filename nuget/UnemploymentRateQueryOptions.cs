@@ -11,7 +11,7 @@ namespace APIVerve.API.UnemploymentRate
     public class UnemploymentRateQueryOptions
     {
         /// <summary>
-        /// ISO country code (2 or 3 letter). Examples: US, USA, DE, DEU, GB, GBR
+        /// ISO country code (2 or 3 letter) or the English country name. Examples: US, USA, DE, DEU, GB, GBR, Germany. UK is accepted for GB
         /// </summary>
         [JsonProperty("country")]
         public string Country { get; set; }
