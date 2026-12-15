@@ -49,7 +49,7 @@ final _formatPatterns = {
 /// For more information, visit: https://apiverve.com/marketplace/unemployment?utm_source=dart&utm_medium=referral&utm_content=readme
 ///
 /// Parameters:
-/// * [country] (required) - ISO country code (2 or 3 letter). Examples: US, USA, DE, DEU, GB, GBR [minLength: 2, maxLength: 3]
+/// * [country] (required) - ISO country code (2 or 3 letter) or the English country name. Examples: US, USA, DE, DEU, GB, GBR, Germany. UK is accepted for GB [minLength: 2, maxLength: 60]
 /// * [year] - Specific year to retrieve data for (1991-present). Returns latest if not specified. [min: 1991, max: 2030]
 /// * [changes] - Include the change against the previous year, the 5-year change and the 5-year high, low and average rate
 class UnemploymentClient {
@@ -59,7 +59,7 @@ class UnemploymentClient {
 
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
-    'country': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 3),
+    'country': ValidationRule(type: 'string', required: true, minLength: 2, maxLength: 60),
     'year': ValidationRule(type: 'integer', required: false, min: 1991, max: 2030),
     'changes': ValidationRule(type: 'boolean', required: false),
   };
